@@ -1,0 +1,13 @@
+.build/
+dist/
+*.log
+*.lock
+.DS_Store
+.codex-helper-queue/
+automation/codex-helper/logs/
+automation/codex-helper/tmp/
+local.*.json
+*.local.json
+.env
+AGENTS.md
+.codex/

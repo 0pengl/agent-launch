@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "tasks": [
+    {
+      "id": "sync-folder",
+      "kind": "rsync_sync",
+      "config": {
+        "sourceDirectory": "/abs/source/",
+        "destinationDirectory": "/abs/destination/",
+        "logFilePath": "/abs/automation/logs/sync-folder.log",
+        "lockDirectoryPath": "/abs/automation/tmp/sync-folder.lock",
+        "timeoutSeconds": 300
+      }
+    },
+    {
+      "id": "run-local-command",
+      "kind": "shell_command",
+      "config": {
+        "command": "printf 'hello from AgentLaunch\\n'",
+        "timeoutSeconds": 30
+      }
+    },
+    {
+      "id": "copy-export",
+      "kind": "copy_file",
+      "config": {
+        "sourceFile": "/abs/source/export.json",
+        "destinationFile": "/abs/automation/state/export.json",
+        "overwrite": true
+      }
+    },
+    {
+      "id": "write-marker",
+      "kind": "write_file",
+      "config": {
+        "destinationFile": "/abs/automation/state/last-run.txt",
+        "content": "completed\\n"
+      }
+    }
+  ]
+}
